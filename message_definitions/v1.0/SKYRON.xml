@@ -713,7 +713,7 @@
       <field type="uint8_t" name="processor_threads">Number of logical processor threads (equals cores on ARM; 2x cores on x86 HyperThreading).</field>
       <field type="uint8_t" name="robot_type" enum="VEHICLE">Robot/vehicle platform type as reported by the firmware (Sensor_Status.vehicle).</field>
       <field type="char[16]" name="software_version">AvesCore software version string (git tag or abbreviated commit hash).</field>
-      <field type="char[12]" name="software_build_date">Git commit date of the running software (YYYY-MM-DD).</field>
+      <field type="char[12]" name="software_install_date">Install date of the running software (YYYY-MM-DD), from the INSTALL_DATE file the .deb writes. Empty when unknown (no INSTALL_DATE file, e.g. a git checkout).</field>
       <field type="char[32]" name="computer_name">System hostname.</field>
       <field type="char[24]" name="processor_model">Processor model string. Jetson: device-tree model; x86: cpuinfo model name.</field>
       <field type="char[8]" name="architecture">CPU architecture string (e.g. aarch64, x86_64).</field>
