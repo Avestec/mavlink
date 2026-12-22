@@ -790,14 +790,14 @@
       <field type="uint8_t" name="bl_patch">Bootloader patch version.</field>
       <field type="uint8_t" name="bl_flags">Bootloader build flags: bit0 debug build, bit1 built from a dirty git tree.</field>
       <field type="uint64_t" name="bl_git_hash">First 16 hex digits of the bootloader's git commit hash.</field>
-      <field type="uint32_t" name="bl_build_time" units="s">Bootloader build time (UNIX time, UTC).</field>
+      <field type="uint32_t" name="bl_build_time" units="s">Bootloader commit time: UNIX time (UTC) of the last commit that touched the bootloader's sources (the bl_header's commit_time; the field keeps its old name, as renaming it would change CRC_EXTRA).</field>
       <field type="uint32_t" name="bl_crc32">image_crc32 from the bl_header: CRC-32/MPEG-2 of the installed bootloader as stored in its header (not recomputed), identifying which build is installed.</field>
       <field type="uint8_t" name="app_major">Application major version. All application fields are 0 when there is no valid app_header.</field>
       <field type="uint8_t" name="app_minor">Application minor version.</field>
       <field type="uint8_t" name="app_patch">Application patch version.</field>
       <field type="uint8_t" name="app_flags">Application build flags: bit0 debug build, bit1 built from a dirty git tree.</field>
       <field type="uint64_t" name="app_git_hash">First 16 hex digits of the application's git commit hash.</field>
-      <field type="uint32_t" name="app_build_time" units="s">Application build time (UNIX time, UTC).</field>
+      <field type="uint32_t" name="app_build_time" units="s">Application commit time: UNIX time (UTC) of the last commit that touched the application's sources (the app_header's commit_time).</field>
       <field type="uint32_t" name="app_crc32">image_crc32 from the app_header: CRC-32/MPEG-2 of the installed application as stored in its header (not recomputed), for comparing against the image the host holds. An app that fails its CRC check at boot is reported as FIRMWARE_STATE_BL_APP_CRC_MISMATCH instead.</field>
     </message>
     <message id="3372" name="FIRMWARE_UPDATE_CMD">
