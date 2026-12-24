@@ -521,6 +521,12 @@
       <entry value="24" name="FIRMWARE_UPDATE_RESULT_NO_APP"><description>BOOT with no application, or one without an app_header (1.x app), e.g. after an erase.</description></entry>
       <entry value="25" name="FIRMWARE_UPDATE_RESULT_UNSUPPORTED"><description>Unknown FIRMWARE_UPDATE_COMMAND value.</description></entry>
     </enum>
+    <enum name="AVESTEC_DIALECT">
+      <description>Version of this file. Raise it with every change; rules and changelog in README_AVESTEC.md.</description>
+      <entry value="10100" name="AVESTEC_DIALECT_CURRENT">
+        <description>MAJOR * 10000 + MINOR * 100 + PATCH: 10100 = 1.1.0, git tag avestec-v1.1.0.</description>
+      </entry>
+    </enum>
   </enums>
   <messages>
     <message id="3333" name="Sensor_Status">
@@ -726,6 +732,8 @@
       <field type="char[10]" name="cuda_version">CUDA toolkit version (e.g. 12.6.11). Empty string if CUDA not installed.</field>
       <field type="char[8]" name="jetpack_version">NVIDIA JetPack SDK version (e.g. 6.1). Derived from installed nvidia-jetpack package. Empty string on non-Jetson platforms.</field>
       <field type="char[11]" name="robot_serial_number">Robot serial number (format XX#####YY, e.g. SN55555BB). Read from ~/records/config/robot_serial_number. Empty string if not provisioned.</field>
+      <extensions/>
+      <field type="uint32_t" name="total_operation_distance" units="cm">Cumulative distance travelled in centimetres across all boots, all directions added up. Persisted across reboots.</field>
     </message>
     <message id="3365" name="BRUSH_SPEED">
       <description>Surface prep brush speed</description>
@@ -828,6 +836,10 @@
       <field type="uint8_t" name="result" enum="FIRMWARE_UPDATE_RESULT">Progress or error.</field>
       <field type="uint32_t" name="next_offset" units="bytes">Offset from APP_BASE of the next chunk to send; equals image_size when complete.</field>
       <field type="uint8_t" name="progress" units="%">Erase progress while ERASING, otherwise next_offset as a percentage of image_size.</field>
+    </message>
+    <message id="3375" name="AVESTEC_DIALECT_VERSION">
+      <description>Avestec dialect version a component was built with. Sent in response to MAV_CMD_REQUEST_MESSAGE (param1=3375). Components with the same MAJOR are compatible. A component that does not answer predates versioning or does not use this dialect. Never change this message.</description>
+      <field type="uint32_t" name="version">AVESTEC_DIALECT_CURRENT of the sender: MAJOR * 10000 + MINOR * 100 + PATCH.</field>
     </message>
   </messages>
 </mavlink>

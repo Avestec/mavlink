@@ -11,6 +11,43 @@ All changes live exclusively in `message_definitions/v1.0/SKYRON.xml` — upstre
 
 ---
 
+## Version and compatibility
+
+The dialect version is `AVESTEC_DIALECT_CURRENT` in `SKYRON.xml` (10100 = 1.1.0). It is
+in the generated code of every subsystem and is the git tag `avestec-v1.1.0` on master.
+
+| Raise | When | Compatible with older builds |
+|---|---|---|
+| MAJOR | A base field is renamed, removed, reordered or changes type; an ID or enum value changes; anything is removed | No: receivers silently drop the changed message |
+| MINOR | New message, enum value, or field at the end after `<extensions/>` | Yes |
+| PATCH | Descriptions only | Yes |
+
+### Git tag (for developers)
+
+Format `avestec-vMAJOR.MINOR.PATCH`, annotated, on master only. For every change to `SKYRON.xml`:
+
+1. Raise `AVESTEC_DIALECT_CURRENT` and add a line to the changelog below, in the same commit.
+2. Start the commit message with `[MAJOR]`, `[MINOR]` or `[PATCH]`, as in the SEAIR and AvesCORE repos.
+3. Tag that commit with the same version and push both:
+   `git tag -a avestec-v1.1.0 -m "avestec-v1.1.0" && git push origin master avestec-v1.1.0`
+
+The other repos use only tagged commits of master.
+
+### Version message (for the running subsystems)
+
+As soon as a subsystem connects to another one, it requests its version once with
+`MAV_CMD_REQUEST_MESSAGE` (param1 = 3375) and compares the `AVESTEC_DIALECT_VERSION` it gets
+with its own `AVESTEC_DIALECT_CURRENT`. Same MAJOR (`version / 10000`) = compatible. The system
+and component ID of the answer tell whose version it is. No answer = older than 1.1.0, or a
+component without this dialect (e.g. ArduPilot). Every subsystem answers this request.
+
+| Version | Change |
+|---|---|
+| 1.1.0 | `ONBOARD_COMPUTER_INFO.total_operation_distance` (extension); `AVESTEC_DIALECT_VERSION` (3375) |
+| 1.0.0 | First version, `386cafdd`. Older builds drop `ONBOARD_COMPUTER_INFO`: `software_build_date` was renamed to `software_install_date` just before |
+
+---
+
 ## Pose Estimation Status (`ONBOARD_POSE_ESTIMATION_STATUS`, id 3367)
 
 ### Architecture
