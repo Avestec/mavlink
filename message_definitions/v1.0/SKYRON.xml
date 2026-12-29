@@ -335,6 +335,16 @@
         <param index="6" reserved="true" default="NaN"/>
         <param index="7" reserved="true" default="NaN"/>
       </entry>
+      <entry value="40035" name="MAV_CMD_LOW_BANDWIDTH_MODE" hasLocation="false" isDestination="false">
+        <description>Low-bandwidth (long-range) mode: every camera stream at half its bitrate. All cameras stay available and recordings keep full quality. The streams switch while running, no reconnect needed. State in ONBOARD_MODULE_LOW_BANDWIDTH.</description>
+        <param index="1" label="MODE" enum="ACTION">ACTION_ENABLE=low bandwidth, ACTION_DISABLE=normal.</param>
+        <param index="2" reserved="true" default="NaN"/>
+        <param index="3" reserved="true" default="NaN"/>
+        <param index="4" reserved="true" default="NaN"/>
+        <param index="5" reserved="true" default="NaN"/>
+        <param index="6" reserved="true" default="NaN"/>
+        <param index="7" reserved="true" default="NaN"/>
+      </entry>
     </enum>
     <enum name="PROGRAM_STATE">
       <description>States of the state machine.</description>
@@ -479,6 +489,7 @@
       <entry value="18" name="ONBOARD_MODULE_LIDAR_DRIVER"><description>LiDAR driver (e.g. ouster_ros). UNINIT=not started (no data yet), STANDBY=waiting (no data because the sensor is not running), ACTIVE=running, EMERGENCY=stopped while the sensor runs.</description></entry>
       <entry value="19" name="ONBOARD_MODULE_WIFI"><description>Wi-Fi radio (set with MAV_CMD_ONBOARD_WIFI_CONFIG). STANDBY=off, ACTIVE=on, CRITICAL=state unknown (cannot be read).</description></entry>
       <entry value="20" name="ONBOARD_MODULE_HOTSPOT"><description>Wi-Fi hotspot (set with MAV_CMD_ONBOARD_WIFI_CONFIG; can only be on while the Wi-Fi radio is on). STANDBY=off, BOOT=starting, ACTIVE=on, CRITICAL=state unknown (cannot be read), EMERGENCY=the last attempt to start it failed (cleared by the next MAV_CMD_ONBOARD_WIFI_CONFIG, or once it is on).</description></entry>
+      <entry value="21" name="ONBOARD_MODULE_LOW_BANDWIDTH"><description>Low-bandwidth mode (set with MAV_CMD_LOW_BANDWIDTH_MODE). ACTIVE=on (camera streams at half bitrate), POWEROFF=off (normal).</description></entry>
     </enum>
     <enum name="FIRMWARE_MCU">
       <description>MCU of a board running the unified bootloader. Values match enum mcu_e in UnifiedBootloader/common/Inc/headers.h (firmware repo).</description>
@@ -520,12 +531,6 @@
       <entry value="23" name="FIRMWARE_UPDATE_RESULT_FLASH_ERROR"><description>Flash erase, write or read-back failed.</description></entry>
       <entry value="24" name="FIRMWARE_UPDATE_RESULT_NO_APP"><description>BOOT with no application, or one without an app_header (1.x app), e.g. after an erase.</description></entry>
       <entry value="25" name="FIRMWARE_UPDATE_RESULT_UNSUPPORTED"><description>Unknown FIRMWARE_UPDATE_COMMAND value.</description></entry>
-    </enum>
-    <enum name="AVESTEC_DIALECT">
-      <description>Version of this file. Raise it with every change; rules and changelog in README_AVESTEC.md.</description>
-      <entry value="10100" name="AVESTEC_DIALECT_CURRENT">
-        <description>MAJOR * 10000 + MINOR * 100 + PATCH: 10100 = 1.1.0, git tag avestec-v1.1.0.</description>
-      </entry>
     </enum>
   </enums>
   <messages>
@@ -839,7 +844,7 @@
     </message>
     <message id="3375" name="AVESTEC_DIALECT_VERSION">
       <description>Avestec dialect version a component was built with. Sent in response to MAV_CMD_REQUEST_MESSAGE (param1=3375). Components with the same MAJOR are compatible. A component that does not answer predates versioning or does not use this dialect. Never change this message.</description>
-      <field type="uint32_t" name="version">AVESTEC_DIALECT_CURRENT of the sender: MAJOR * 10000 + MINOR * 100 + PATCH.</field>
+      <field type="uint32_t" name="version">Dialect version of the sender, from the avestec-vMAJOR.MINOR.PATCH git tag it was built with: MAJOR * 10000 + MINOR * 100 + PATCH. 0 = unknown.</field>
     </message>
   </messages>
 </mavlink>

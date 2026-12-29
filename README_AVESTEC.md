@@ -13,8 +13,9 @@ All changes live exclusively in `message_definitions/v1.0/SKYRON.xml` — upstre
 
 ## Version and compatibility
 
-The dialect version is `AVESTEC_DIALECT_CURRENT` in `SKYRON.xml` (10100 = 1.1.0). It is
-in the generated code of every subsystem and is the git tag `avestec-v1.1.0` on master.
+The dialect version is the git tag on master, e.g. `avestec-v1.2.0`. It is not in `SKYRON.xml`:
+each subsystem reads the tag of its mavlink submodule when it is built
+(`git describe --tags --abbrev=0 --match 'avestec-v[0-9]*'`).
 
 | Raise | When | Compatible with older builds |
 |---|---|---|
@@ -26,7 +27,7 @@ in the generated code of every subsystem and is the git tag `avestec-v1.1.0` on 
 
 Format `avestec-vMAJOR.MINOR.PATCH`, annotated, on master only. For every change to `SKYRON.xml`:
 
-1. Raise `AVESTEC_DIALECT_CURRENT` and add a line to the changelog below, in the same commit.
+1. Add a line to the changelog below, in the same commit.
 2. Start the commit message with `[MAJOR]`, `[MINOR]` or `[PATCH]`, as in the SEAIR and AvesCORE repos.
 3. Tag that commit with the same version and push both:
    `git tag -a avestec-v1.1.0 -m "avestec-v1.1.0" && git push origin master avestec-v1.1.0`
@@ -37,12 +38,13 @@ The other repos use only tagged commits of master.
 
 As soon as a subsystem connects to another one, it requests its version once with
 `MAV_CMD_REQUEST_MESSAGE` (param1 = 3375) and compares the `AVESTEC_DIALECT_VERSION` it gets
-with its own `AVESTEC_DIALECT_CURRENT`. Same MAJOR (`version / 10000`) = compatible. The system
+with its own. The number is MAJOR * 10000 + MINOR * 100 + PATCH (10200 = 1.2.0). Same MAJOR (`version / 10000`) = compatible. The system
 and component ID of the answer tell whose version it is. No answer = older than 1.1.0, or a
 component without this dialect (e.g. ArduPilot). Every subsystem answers this request.
 
 | Version | Change |
 |---|---|
+| 1.2.0 | `MAV_CMD_LOW_BANDWIDTH_MODE` (40035); `ONBOARD_MODULE_LOW_BANDWIDTH` (21) |
 | 1.1.0 | `ONBOARD_COMPUTER_INFO.total_operation_distance` (extension); `AVESTEC_DIALECT_VERSION` (3375) |
 | 1.0.0 | First version, `386cafdd`. Older builds drop `ONBOARD_COMPUTER_INFO`: `software_build_date` was renamed to `software_install_date` just before |
 
